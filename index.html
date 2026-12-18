@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Educational Tour Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* COMPANY VIEWER */
+        #companyViewer,
+        #projectViewer,
+        #certificateViewer {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(0,0,0,0.93);
+            padding: 25px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .company-viewer-container,
+        .project-details-container {
+            max-width: 1550px;
+            width: 96%;
+            margin: 25px auto;
+            padding: 40px;
+            background: #f0e5b8;
+            border-radius: 18px;
+            color: #222;
+            box-sizing: border-box;
+        }
+
+        .company-viewer-layout,
+        .project-details-layout {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        #companyViewerImage,
+        #projectViewerImage {
+            display: block;
+            width: 100%;
+            min-height: 450px;
+            max-height: 750px;
+            object-fit: contain;
+            background: white;
+            border-radius: 14px;
+        }
+
+        .company-viewer-content {
+            padding: 15px;
+        }
+
+        .company-viewer-content h2,
+        #projectViewerTitle {
+            font-size: 45px;
+            line-height: 1.2;
+            margin: 15px 0 25px;
+            color: #172c25;
+        }
+
+        .company-viewer-content h3 {
+            font-size: 23px;
+            color: #315d4e;
+            margin-top: 28px;
+            margin-bottom: 10px;
+        }
+
+        .company-viewer-content p {
+            font-size: 19px;
+            line-height: 1.9;
+            color: #333;
+            text-align: justify;
+        }
+
+        .company-divider {
+            width: 80px;
+            height: 5px;
+            background: #527565;
+            border-radius: 5px;
+        }
+
+        #backToTour,
+        #backToProjects,
+        #backToCertificate {
+            margin-bottom: 30px;
+            padding: 14px 25px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* PROJECT VIEWER */
+        #projectViewer {
+            z-index: 10001;
+        }
+
+        .project-details-container {
+            max-width: 1600px;
+            padding: 45px;
+        }
+
+        .project-details-layout {
+            grid-template-columns: 1.4fr 1fr;
+        }
+
+        #projectViewerImage {
+            max-height: 750px;
+            min-height: 450px;
+        }
+
+        #projectViewerDescription {
+            font-size: 23px;
+            line-height: 1.9;
+            color: #333;
+            text-align: justify;
+        }
+
+        .project-image-trigger,
+        .certificate-image-trigger {
+            cursor: pointer;
+        }
+
+        .project-image-trigger:hover,
+        .certificate-image-trigger:hover {
+            opacity: 0.9;
+        }
+
+        /* CERTIFICATE CARD & CENTERED IMAGE */
+        .certificate-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 18px;
+        }
+
+        .certificate-image {
+            display: block;
+            margin: 0 auto;
+            width: 100%;
+            max-width: min(760px, 100%);
+            max-height: 600px;
+            object-fit: contain;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* CERTIFICATE FULL VIEW */
+        #certificateViewer {
+            z-index: 10002;
+            background: rgba(0,0,0,0.95);
+            padding: 24px;
+        }
+
+        .certificate-full-container,
+        .certificate-viewer-container {
+            max-width: 1200px;
+            min-height: 100%;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        #backToCertificate {
+            align-self: flex-start;
+            margin: 0;
+        }
+
+        #certificateViewerImage {
+            display: block;
+            max-width: 100%;
+            max-height: 80vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            background: white;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 900px) {
+            #companyViewer,
+            #projectViewer {
+                padding: 10px;
+            }
+
+            .company-viewer-container,
+            .project-details-container {
+                width: 100%;
+                padding: 20px;
+                margin: 10px auto;
+            }
+
+            .company-viewer-layout,
+            .project-details-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            #companyViewerImage,
+            #projectViewerImage {
+                min-height: 200px;
+                max-height: 450px;
+            }
+
+            .company-viewer-content h2,
+            #projectViewerTitle {
+                font-size: 32px;
+            }
+
+            .company-viewer-content h3 {
+                font-size: 20px;
+            }
+
+            .company-viewer-content p {
+                font-size: 16px;
+            }
+
+            #projectViewerDescription {
+                font-size: 18px;
+            }
+        }
+
+        @media(max-width: 768px) {
+            #certificateViewer {
+                padding: 12px;
+            }
+
+            #certificateViewerImage {
+                max-height: 75vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================
+     NAVIGATION
+===================================== -->
+<header class="site-header">
+    <nav class="nav container">
+        <a class="brand" href="#home">CEBU EDUCATIONAL TOUR</a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navLinks">
+            ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#tour">Tour</a>
+            <a href="#certificates">Certificate</a>
+            <a href="#projects">Projects</a>
+            <a href="#journal">Journal</a>
+        </div>
+    </nav>
+</header>
+
+<!-- =====================================
+     HOMEPAGE
+===================================== -->
+<section class="hero" id="home">
+    <div class="hero-content container">
+        <div class="hero-intro">
+            <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+            <h1>
+                Hello, I'm<br>
+                <span>JEFF D. BATA</span>
+            </h1>
+
+            <h3>Bachelor of Science in Information Technology Student</h3>
+
+            <p class="hero-text">
+                Welcome to my Educational Tour Portfolio! Here, I'll be sharing
+                some of the experiences I had during our educational tour. You'll
+                also find my certificates, the things I learned, and some
+                moments that made the journey special. I hope you enjoy
+                looking through my portfolio!
+            </p>
+
+            <a class="button button-light" href="#about">
+                Explore My Journey →
+            </a>
+        </div>
+
+        <div class="hero-profile">
+            <img
+                src="image/image.png"
+                alt="My Profile Picture"
+                id="profileImage"
+                class="profile-image-trigger"
+                data-fallbacks="images/image.png,image.jpg,images/image.jpg,image.png"
+                title="Click to view my picture"
+                role="button"
+                tabindex="0"
+                onerror="(function(img){
+                    const list = (img.dataset.fallbacks || '').split(',');
+                    const i = Number(img.dataset.fbIndex || 0);
+                    if (i < list.length) {
+                        img.dataset.fbIndex = i + 1;
+                        img.src = list[i].trim();
+                    } else {
+                        img.onerror = null;
+                    }
+                })(this);">
+        </div>
+    </div>
+</section>
+
+<!-- =====================================
+     ABOUT
+===================================== -->
+<section class="section container" id="about">
+    <div class="section-heading">
+        <p class="eyebrow">INTRODUCTION</p>
+        <h2>About Me</h2>
+    </div>
+
+    <div class="about-grid">
+        <div class="about-copy">
+            <h3>Hello, I'm Jeff D. Bata</h3>
+
+            <p>
+                I am currently a Bachelor of Science in Information Technology
+                student at Holy Cross of Davao College. I enjoy learning how
+                technology works in practice, building useful projects, and
+                growing my skills step by step. Through hands-on coursework
+                and collaborative projects, I am constantly exploring areas
+                like programming, system design, and problem-solving to prepare
+                for a future career in the tech industry.
+            </p>
+
+            <p>
+                Our educational tour was a meaningful highlight of my college
+                journey, giving me the chance to step outside the classroom
+                and see how real-world organizations apply the concepts we
+                study. Every visit, seminar, and shared moment with my
+                classmates pushed me to think more practically and inspired
+                me to keep moving forward with curiosity and purpose.
+            </p>
+
+            <p>
+                Beyond coursework and tour highlights, this space reflects
+                my curiosity, adaptability, and goal to keep improving as an
+                IT student and future developer.
+            </p>
+        </div>
+
+        <div class="info-panel"
+             style="min-height:290px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+                <span>Student Name</span>
+                <strong>JEFF D. BATA</strong>
+            </div>
+            <div>
+                <span>Course / Section</span>
+                <strong>Bachelor of Science in Information Technology 3-E</strong>
+            </div>
+            <div>
+                <span>School</span>
+                <strong>Holy Cross of Davao College</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================
+     CEBU EDUCATIONAL TOUR
+===================================== -->
+<section class="section section-soft" id="tour">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">MEMORIES AND EXPERIENCES</p>
+            <h2>CEBU EDUCATIONAL TOUR</h2>
+            <p>
+                A collection of memorable moments and learning experiences
+                from my educational tour.
+            </p>
+        </div>
+
+        <div class="tour-grid">
+            <figure class="photo-card">
+                <img src="images/1.jpg" alt="Rivan IT Cebu">
+                <figcaption>
+                    Rivan IT Cebu
+                    <span>Lab & Networking Session</span>
+                    <button class="button button-dark company-view-button"
+                            data-company="rivan" type="button">
+                        View Image
+                    </button>
+                </figcaption>
+            </figure>
+
+            <figure class="photo-card">
+                <img src="images/2.jpg" alt="Mariosoft Solutions">
+                <figcaption>
+                    MARIOSOFT SOLUTIONS, INC.
+                    <span>Group Photo Outside the Facility</span>
+                    <button class="button button-dark company-view-button"
+                            data-company="mariosoft" type="button">
+                        View Image
+                    </button>
+                </figcaption>
+            </figure>
+
+            <figure class="photo-card">
+                <img src="images/3.jpg" alt="Sansan Information Technology">
+                <figcaption>
+                    Sansan Information Technology Company
+                    <span>Talk at Sansan</span>
+                    <button class="button button-dark company-view-button"
+                            data-company="sansan" type="button">
+                        View Image
+                    </button>
+                </figcaption>
+            </figure>
+
+            <figure class="photo-card">
+                <img src="images/4-2.jpg" alt="Cubeworks Technology">
+                <figcaption>
+                    CUBEWORKS TECHNOLOGY CONSULTING AND SOLUTIONS, INC.
+                    <span>Digital Intelligence Seminar</span>
+                    <button class="button button-dark company-view-button"
+                            data-company="cubeworks" type="button">
+                        View Image
+                    </button>
+                </figcaption>
+            </figure>
+
+            <figure class="photo-card">
+                <img src="images/5.jpg" alt="Mata Technologies">
+                <figcaption>
+                    MATA TECHNOLOGIES INC.
+                    <span>Visit to Sandbox x MATA</span>
+                    <button class="button button-dark company-view-button"
+                            data-company="mata" type="button">
+                        View Image
+                    </button>
+                </figcaption>
+            </figure>
+
+            <figure class="photo-card">
+                <img src="images/7.jpg" alt="PAGASA Visayas Planetarium">
+                <figcaption>
+                    PAGASA Visayas Planetarium
+                    <span>BSIT Group Photo at the Tower</span>
+                    <button class="button button-dark company-view-button"
+                            data-company="pagasa" type="button">
+                        View Image
+                    </button>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================
+     COMPANY DETAILS VIEWER
+===================================== -->
+<div id="companyViewer"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="companyViewerTitle">
+    <div class="company-viewer-container">
+        <button id="backToTour" class="button button-dark" type="button">
+            ← Back to Cebu Tour
+        </button>
+
+        <div class="company-viewer-layout">
+            <div class="company-viewer-image-container">
+                <img id="companyViewerImage" src="" alt="">
+            </div>
+
+            <div class="company-viewer-content">
+                <p class="eyebrow">CEBU EDUCATIONAL TOUR</p>
+                <h2 id="companyViewerTitle"></h2>
+                <div class="company-divider"></div>
+
+                <h3>About the Company</h3>
+                <p id="companyViewerAbout"></p>
+
+                <h3>Our Visit and Experience</h3>
+                <p id="companyViewerExperience"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     CERTIFICATES
+===================================== -->
+<section class="section container" id="certificates">
+    <div class="section-heading">
+        <p class="eyebrow">ACHIEVEMENT</p>
+        <h2>Certificate</h2>
+        <p>
+            A recognition of my participation and learning experience
+            during our Cebu Educational Tour.
+        </p>
+    </div>
+
+    <div class="certificate-box">
+        <div class="certificate-box-header">
+            <h3>Certificate of Completion</h3>
+            <p>Cebu Educational Tour | November 25–27, 2026</p>
+        </div>
+
+        <div class="certificate-frame">
+    <img
+        id="certificateThumb"
+        src="images/certificate.jpg"
+        alt="Jeff D. Bata Certificate of Completion">
+</div>
+
+        <button
+            type="button"
+            class="certificate-trigger-btn"
+            id="openCertificateModal">
+            Click the certificate to view the full image.
+        </button>
+    </div>
+</section>
+
+<div class="certificate-modal" id="certificateModal" role="dialog" aria-modal="true" aria-label="Full Certificate">
+    <div class="certificate-modal-bar">
+        <button type="button" class="button button-light" id="closeCertificateModal">
+            ← Back
+        </button>
+    </div>
+    <div class="certificate-modal-frame">
+        <img id="certificateModalImg" src="" alt="Full Certificate of Completion">
+    </div>
+</div>
+
+<!-- =====================================
+     FULL CERTIFICATE VIEWER
+===================================== -->
+<div id="certificateViewer" role="dialog" aria-modal="true" aria-label="Full Certificate Viewer">
+    <div class="certificate-full-container">
+        <button id="backToCertificate" class="button button-dark" type="button">
+            ← Back to Certificate
+        </button>
+        <img id="certificateViewerImage" src="" alt="Full Certificate of Completion">
+    </div>
+</div>
+
+<!-- =====================================
+     PROJECTS
+===================================== -->
+<section class="section container" id="projects">
+    <div class="section-heading">
+        <p class="eyebrow">FEATURED PROJECTS</p>
+        <h2>Projects</h2>
+    </div>
+
+    <div class="tour-grid">
+        <figure class="photo-card">
+            <img
+                src="project images/download (1).jpg"
+                alt="FloodGuard"
+                class="project-image-trigger"
+                data-title="FloodGuard"
+                data-description="FloodGuard is an Automatic Flood Barrier Monitoring System designed to detect rising water levels and help protect areas from possible flooding. It uses a water sensor to monitor the water level and a motorized rack-and-pinion barrier mechanism that can automatically move when flooding is detected. This project demonstrates how Arduino, sensors, and automation can work together to improve flood protection and safety."
+                role="button"
+                tabindex="0">
+
+            <figcaption>
+                FloodGuard
+                <span>Flood Barrier Monitoring System</span>
+                <button class="button button-dark project-view-button"
+                        type="button"
+                        data-image="project images/download (1).jpg"
+                        data-title="FloodGuard"
+                        data-description="FloodGuard is an Automatic Flood Barrier Monitoring System designed to detect rising water levels and help protect areas from possible flooding. It uses a water sensor to monitor the water level and a motorized rack-and-pinion barrier mechanism that can automatically move when flooding is detected. This project demonstrates how Arduino, sensors, and automation can work together to improve flood protection and safety.">
+                    View Image
+                </button>
+            </figcaption>
+        </figure>
+
+        <figure class="photo-card">
+            <img
+                src="project images/301 drugstore.jpg"
+                alt="301 East Drugstore"
+                class="project-image-trigger"
+                data-title="301 East Drugstore"
+                data-description="301 East Drugstore is an Online Pharmacy and Web System created to make browsing pharmacy products more convenient. The website allows users to explore available medicines and other pharmacy products, view product information, and find items through an organized online interface. Its goal is to make pharmacy shopping easier and more accessible for customers."
+                role="button"
+                tabindex="0">
+
+            <figcaption>
+                301 East Drugstore
+                <span>Online Pharmacy & Web System</span>
+                <button class="button button-dark project-view-button"
+                        type="button"
+                        data-image="project images/301 drugstore.jpg"
+                        data-title="301 East Drugstore"
+                        data-description="301 East Drugstore is an Online Pharmacy and Web System created to make browsing pharmacy products more convenient. The website allows users to explore available medicines and other pharmacy products, view product information, and find items through an organized online interface. Its goal is to make pharmacy shopping easier and more accessible for customers.">
+                    View Image
+                </button>
+            </figcaption>
+        </figure>
+
+        <figure class="photo-card">
+            <img
+                src="project images/download.jpg"
+                alt="EventPulse"
+                class="project-image-trigger"
+                data-title="EventPulse"
+                data-description="EventPulse is an Event and Ticketing Platform designed to help users discover events and explore live experiences. The platform presents event information in one place and provides a convenient way for users to learn about available events and ticketing options. Its purpose is to make finding and keeping track of events easier through an organized online platform."
+                role="button"
+                tabindex="0">
+
+            <figcaption>
+                EventPulse
+                <span>Event & Ticketing Platform</span>
+                <button class="button button-dark project-view-button"
+                        type="button"
+                        data-image="project images/download.jpg"
+                        data-title="EventPulse"
+                        data-description="EventPulse is an Event and Ticketing Platform designed to help users discover events and explore live experiences. The platform presents event information in one place and provides a convenient way for users to learn about available events and ticketing options. Its purpose is to make finding and keeping track of events easier through an organized online platform.">
+                    View Image
+                </button>
+            </figcaption>
+        </figure>
+    </div>
+</section>
+
+<!-- =====================================
+     PROJECT DETAILS VIEWER
+===================================== -->
+<div id="projectViewer" role="dialog" aria-modal="true" aria-labelledby="projectViewerTitle">
+    <div class="project-details-container">
+        <button id="backToProjects" class="button button-dark" type="button">
+            ← Back to Projects
+        </button>
+
+        <div class="project-details-layout">
+            <div>
+                <img id="projectViewerImage" src="" alt="">
+            </div>
+            <div>
+                <h2 id="projectViewerTitle"></h2>
+                <p id="projectViewerDescription"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     JOURNAL
+===================================== -->
+<section class="section section-soft" id="journal">
+    <div class="container">
+        <div class="section-heading">
+            <h2>My Tour Journal</h2>
+        </div>
+
+        <div class="journal-grid">
+            <article class="journal-card">
+                <h3>First Day of the Tour</h3>
+                <p>
+                    Our educational tour in Cebu kicked off with a mix of
+                    excitement and curiosity as we stepped out of the classroom
+                    and into the real world tech and science industry. During
+                    our first day, we had the opportunity to explore how
+                    professional organizations operate on a daily basis,
+                    moving from modern tech hubs and IT training centers to
+                    government forecasting facilities. Seeing the actual
+                    workspaces, interacting with industry professionals, and
+                    observing their workflows gave me a firsthand look at what
+                    awaits us after graduation. The transition from theoretical
+                    school projects to actual enterprise environments made the
+                    entire first day both eye opening and motivating.
+                </p>
+            </article>
+
+            <article class="journal-card">
+                <h3>What I Learned</h3>
+                <p>
+                    From our visits, I learned how Mata Technologies uses
+                    virtual reality and interactive mapping to promote tourism
+                    and real estate, how Cubeworks delivers specialized digital
+                    solutions through agile collaboration, how Rivan IT
+                    emphasizes hands-on networking, cybersecurity, and
+                    practical troubleshooting, how Sansan supports enterprise
+                    business connections through cloud based contact management,
+                    how Mariosoft builds custom software systems tailored to
+                    client needs, and how PAGASA relies on real time data and
+                    monitoring systems to support weather forecasting and
+                    public safety.
+                </p>
+            </article>
+
+            <article class="journal-card">
+                <h3>My Overall Reflection</h3>
+                <p>
+                    Looking back at the entire Cebu educational tour, the
+                    biggest takeaway for me is that the tech industry is far
+                    more diverse and interconnected than I initially imagined.
+                    Whether a company focuses on immersive VR, networking,
+                    cloud enterprise tools, or public weather forecasting,
+                    every organization relies on problem-solving, adaptability,
+                    and teamwork.
+
+                    This experience bridged the gap between what we study in
+                    school and how those concepts are applied under real-world
+                    pressure. It pushed me to reflect on my own strengths,
+                    identify the technical skills I need to sharpen, and feel
+                    more confident about stepping into my future career.
+                    More than just a school requirement, the tour served as
+                    a clear reminder of why I chose this field and inspired
+                    me to keep learning beyond the classroom.
+                </p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================
+     CLOSING
+===================================== -->
+<section class="closing container">
+    <p class="eyebrow">UNTIL THE NEXT JOURNEY</p>
+    <h2>
+        Every Experience<br>
+        Is an Opportunity to Learn.
+    </h2>
+    <p>Thank you for visiting my educational tour portfolio.</p>
+    <a class="button button-dark" href="#home">Back to Top ↑</a>
+</section>
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <span>
+            © <span id="year"></span>
+            JEFF D. BATA | Educational Tour Portfolio
+        </span>
+    </div>
+</footer>
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+<script src="script.js"></script>
+
+<script>
+// MOBILE NAVIGATION
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle?.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+navLinks?.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle?.setAttribute("aria-expanded", "false");
+    });
+});
+
+// FOOTER YEAR
+const yearEl = document.getElementById("year");
+if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+}
+
+// COMPANY INFORMATION
+const companyInformation = {
+    rivan: {
+        image: "images/1.jpg",
+        title: "Rivan IT Cebu",
+        about: "Rivan IT is associated with information technology training and technical learning. Its training areas include networking, cybersecurity, programming, and other modern IT skills.",
+        experience: "During our visit, we participated in a laboratory and networking session. We were able to observe computer equipment and networking setups while gaining a better understanding of how technical activities are performed in an IT environment."
+    },
+    mariosoft: {
+        image: "images/2.jpg",
+        title: "Mariosoft Solutions, Inc.",
+        about: "Mariosoft Solutions is a software company that develops business software products designed to help organizations manage their operations. Its solutions support different business needs, including sales, accounting, and other management activities.",
+        experience: "During our visit, we had the opportunity to visit the company facility and learn more about its work in software development. We also had a group photo to remember our visit."
+    },
+    sansan: {
+        image: "images/3.jpg",
+        title: "Sansan Information Technology Company",
+        about: "Sansan is a Japanese technology company that develops cloud-based business solutions. Its products include digital business card management, professional networking, invoice management, and contract management systems.",
+        experience: "During our visit, we attended a company talk where we gained information about the organization, its technology, and how its software solutions support businesses. We had the opportunity to listen and learn from the company's presentation."
+    },
+    cubeworks: {
+        image: "images/4-2.jpg",
+        title: "Cubeworks Technology Consulting and Solutions, Inc.",
+        about: "Cubeworks is a Cebu-based technology and engineering company that provides software development, industrial automation, Industrial Internet of Things (IIoT), and data monitoring solutions. Its technologies help organizations connect equipment, collect information, and monitor their operations.",
+        experience: "During our visit, we attended a Digital Intelligence Seminar. We were introduced to different technologies and learned how digital systems and intelligent solutions can be applied to real-world industries."
+    },
+    mata: {
+        image: "images/5.jpg",
+        title: "MATA Technologies Inc.",
+        about: "MATA Technologies is a Cebu-based technology company that creates digital experiences such as virtual tours, 360-degree photography, and virtual maps. These technologies help people explore tourist destinations, properties, and establishments through digital platforms.",
+        experience: "During our visit to Sandbox x MATA, we had the opportunity to see how technology and creativity can be combined to create interactive digital experiences. We also experienced the company's environment and learned more about its work."
+    },
+    pagasa: {
+        image: "images/7.jpg",
+        title: "PAGASA Visayas Planetarium",
+        about: "The Philippine Atmospheric, Geophysical and Astronomical Services Administration (PAGASA) is the government agency responsible for weather forecasting, climate monitoring, and astronomical services. Its planetarium helps educate visitors about astronomy, space science, and the universe.",
+        experience: "During our visit to the PAGASA Visayas Planetarium, we explored an educational facility focused on science and astronomy. We had the opportunity to learn more about the importance of scientific knowledge and observe the facility with our classmates."
+    }
+};
+
+// COMPANY VIEWER
+const companyViewer = document.getElementById("companyViewer");
+const companyViewerImage = document.getElementById("companyViewerImage");
+const companyViewerTitle = document.getElementById("companyViewerTitle");
+const companyViewerAbout = document.getElementById("companyViewerAbout");
+const companyViewerExperience = document.getElementById("companyViewerExperience");
+const backToTour = document.getElementById("backToTour");
+
+document.querySelectorAll(".company-view-button").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const data = companyInformation[btn.dataset.company];
+        if (!data || !companyViewer) return;
+        companyViewerImage.src = data.image;
+        companyViewerImage.alt = data.title;
+        companyViewerTitle.textContent = data.title;
+        companyViewerAbout.textContent = data.about;
+        companyViewerExperience.textContent = data.experience;
+        companyViewer.style.display = "block";
+    });
+});
+
+backToTour?.addEventListener("click", () => {
+    companyViewer.style.display = "none";
+});
+
+// CERTIFICATE VIEWER
+const certificateImage = document.getElementById("certificateImage");
+const certificateViewer = document.getElementById("certificateViewer");
+const certificateViewerImage = document.getElementById("certificateViewerImage");
+const backToCertificate = document.getElementById("backToCertificate");
+
+function openCertificateViewer() {
+    if (!certificateImage || !certificateViewer || !certificateViewerImage) return;
+    certificateViewerImage.src = certificateImage.currentSrc || certificateImage.src;
+    certificateViewer.style.display = "block";
+}
+
+certificateImage?.addEventListener("click", openCertificateViewer);
+certificateImage?.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openCertificateViewer();
+    }
+});
+backToCertificate?.addEventListener("click", () => {
+    certificateViewer.style.display = "none";
+});
+
+// PROJECT VIEWER
+const projectViewer = document.getElementById("projectViewer");
+const projectViewerImage = document.getElementById("projectViewerImage");
+const projectViewerTitle = document.getElementById("projectViewerTitle");
+const projectViewerDescription = document.getElementById("projectViewerDescription");
+const backToProjects = document.getElementById("backToProjects");
+
+function openProjectViewer(el) {
+    if (!projectViewer) return;
+    const imgSrc = el.dataset.image || el.getAttribute("src") || "";
+    projectViewerImage.src = imgSrc;
+    projectViewerImage.alt = el.dataset.title || "Project image";
+    projectViewerTitle.textContent = el.dataset.title || "";
+    projectViewerDescription.textContent = el.dataset.description || "";
+    projectViewer.style.display = "block";
+}
+
+document.querySelectorAll(".project-view-button, .project-image-trigger").forEach(el => {
+    el.addEventListener("click", () => openProjectViewer(el));
+    if (el.hasAttribute("tabindex")) {
+        el.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openProjectViewer(el);
+            }
+        });
+    }
+});
+
+backToProjects?.addEventListener("click", () => {
+    projectViewer.style.display = "none";
+});
+</script>
+</body>
+</html>
