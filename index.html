@@ -261,7 +261,10 @@
         <div class="nav-links" id="navLinks">
             <a href="#home">Home</a>
             <a href="#about">About</a>
+<<<<<<< HEAD
             <a href="#skills">Skills</a>
+=======
+>>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
             <a href="#tour">Tour</a>
             <a href="#certificates">Certificate</a>
             <a href="#projects">Projects</a>
@@ -327,11 +330,19 @@
 <section class="section container" id="about">
     <div class="section-heading">
         <p class="eyebrow">INTRODUCTION</p>
+<<<<<<< HEAD
+=======
+        <h2>About Me</h2>
+>>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
     </div>
 
     <div class="about-grid">
         <div class="about-copy">
+<<<<<<< HEAD
             <h3>MY PORTFOLIO</h3>
+=======
+            <h3>Hello, I'm Jeff D. Bata</h3>
+>>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
 
             <p>
                 I am currently a Bachelor of Science in Information Technology
@@ -362,6 +373,7 @@
         <div class="info-panel"
              style="min-height:290px;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
+<<<<<<< HEAD
                 <span>Contact</span>
                 <strong>🇵🇭+63  9603494193</strong>
             </div>
@@ -374,6 +386,14 @@
             <div>
                 <span>Program/Course</span>
                 <strong>CET-Bachelor of Science in Information Technology</strong>
+=======
+                <span>Student Name</span>
+                <strong>JEFF D. BATA</strong>
+            </div>
+            <div>
+                <span>Course / Section</span>
+                <strong>Bachelor of Science in Information Technology 3-E</strong>
+>>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
             </div>
             <div>
                 <span>School</span>
@@ -384,6 +404,7 @@
 </section>
 
 <!-- =====================================
+<<<<<<< HEAD
      SKILLS
 ===================================== -->
 <section class="section" id="skills">
@@ -451,6 +472,8 @@
 </section>
 
 <!-- =====================================
+=======
+>>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
      CEBU EDUCATIONAL TOUR
 ===================================== -->
 <section class="section section-soft" id="tour">
@@ -592,11 +615,19 @@
         </div>
 
         <div class="certificate-frame">
+<<<<<<< HEAD
             <img
                 id="certificateThumb"
                 src="images/certificate.jpg"
                 alt="Jeff D. Bata Certificate of Completion">
         </div>
+=======
+    <img
+        id="certificateThumb"
+        src="images/certificate.jpg"
+        alt="Jeff D. Bata Certificate of Completion">
+</div>
+>>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
 
         <button
             type="button"
@@ -905,6 +936,7 @@ const backToTour = document.getElementById("backToTour");
 
 document.querySelectorAll(".company-view-button").forEach(btn => {
     btn.addEventListener("click", () => {
+<<<<<<< HEAD
         const key = btn.dataset.company;
         const info = companyInformation[key];
         if (!info || !companyViewer) return;
@@ -913,6 +945,15 @@ document.querySelectorAll(".company-view-button").forEach(btn => {
         companyViewerTitle.textContent = info.title;
         companyViewerAbout.textContent = info.about;
         companyViewerExperience.textContent = info.experience;
+=======
+        const data = companyInformation[btn.dataset.company];
+        if (!data || !companyViewer) return;
+        companyViewerImage.src = data.image;
+        companyViewerImage.alt = data.title;
+        companyViewerTitle.textContent = data.title;
+        companyViewerAbout.textContent = data.about;
+        companyViewerExperience.textContent = data.experience;
+>>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
         companyViewer.style.display = "block";
     });
 });
@@ -921,6 +962,32 @@ backToTour?.addEventListener("click", () => {
     companyViewer.style.display = "none";
 });
 
+<<<<<<< HEAD
+=======
+// CERTIFICATE VIEWER
+const certificateImage = document.getElementById("certificateImage");
+const certificateViewer = document.getElementById("certificateViewer");
+const certificateViewerImage = document.getElementById("certificateViewerImage");
+const backToCertificate = document.getElementById("backToCertificate");
+
+function openCertificateViewer() {
+    if (!certificateImage || !certificateViewer || !certificateViewerImage) return;
+    certificateViewerImage.src = certificateImage.currentSrc || certificateImage.src;
+    certificateViewer.style.display = "block";
+}
+
+certificateImage?.addEventListener("click", openCertificateViewer);
+certificateImage?.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openCertificateViewer();
+    }
+});
+backToCertificate?.addEventListener("click", () => {
+    certificateViewer.style.display = "none";
+});
+
+>>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
 // PROJECT VIEWER
 const projectViewer = document.getElementById("projectViewer");
 const projectViewerImage = document.getElementById("projectViewerImage");
@@ -932,7 +999,11 @@ function openProjectViewer(el) {
     if (!projectViewer) return;
     const imgSrc = el.dataset.image || el.getAttribute("src") || "";
     projectViewerImage.src = imgSrc;
+<<<<<<< HEAD
     projectViewerImage.alt = el.dataset.title || "";
+=======
+    projectViewerImage.alt = el.dataset.title || "Project image";
+>>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
     projectViewerTitle.textContent = el.dataset.title || "";
     projectViewerDescription.textContent = el.dataset.description || "";
     projectViewer.style.display = "block";
@@ -940,17 +1011,29 @@ function openProjectViewer(el) {
 
 document.querySelectorAll(".project-view-button, .project-image-trigger").forEach(el => {
     el.addEventListener("click", () => openProjectViewer(el));
+<<<<<<< HEAD
     el.addEventListener("keydown", e => {
         if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             openProjectViewer(el);
         }
     });
+=======
+    if (el.hasAttribute("tabindex")) {
+        el.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openProjectViewer(el);
+            }
+        });
+    }
+>>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
 });
 
 backToProjects?.addEventListener("click", () => {
     projectViewer.style.display = "none";
 });
+<<<<<<< HEAD
 
 // CERTIFICATE MODAL
 const certificateModal = document.getElementById("certificateModal");
@@ -970,6 +1053,8 @@ certificateThumb?.addEventListener("click", showCertificateModal);
 closeCertificateModal?.addEventListener("click", () => {
     certificateModal?.classList.remove("open");
 });
+=======
+>>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
 </script>
 </body>
 </html>
