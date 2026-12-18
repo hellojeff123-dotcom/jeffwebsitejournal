@@ -63,18 +63,6 @@ a {
     gap: 10px;
 }
 
-.brand-mark {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    background: var(--green);
-    color: white;
-    border-radius: 11px;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
 .nav-links {
     display: flex;
     gap: 30px;
@@ -99,13 +87,7 @@ a {
     color: var(--ink);
 }
 
-<<<<<<< HEAD
-/* =====================================
-   HERO SECTION - FIXED LAYOUT
-===================================== */
-=======
 /* HERO SECTION */
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
 
 .hero {
     min-height: 590px;
@@ -117,7 +99,6 @@ a {
     align-items: center;
 }
 
-<<<<<<< HEAD
 .hero-content {
     position: relative;
     z-index: 2;
@@ -125,14 +106,11 @@ a {
     margin-inline: auto;
     padding-top: 65px;
     padding-bottom: 65px;
-
     display: grid;
     grid-template-columns: minmax(0, 1fr) 380px;
     align-items: center;
     gap: 60px;
 }
-
-/* LEFT SIDE */
 
 .hero-intro {
     grid-column: 1;
@@ -142,45 +120,22 @@ a {
     text-align: left;
 }
 
-=======
-/* TWO-COLUMN HERO LAYOUT */
-
-.hero-content {
-    align-items: start;
-}
-
-.hero-content {
-        align-items: center;
-    }
-
-    .hero-intro,
-    .hero-profile {
-        grid-column: 1;
-        transform: none;
-        margin-top: 0;
-    }
-
-/* Optional: style the <h3> subtitle inside the hero */
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
 .hero-intro h3 {
     margin: 0 0 18px;
     font-size: 18px;
     font-weight: 600;
     color: #e1c58e;
 }
-<<<<<<< HEAD
-
-/* RIGHT SIDE */
 
 .hero-profile {
     grid-column: 2;
     position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     margin: 0;
     padding: 0;
-    transform: none;
 }
 
 .hero-profile::before {
@@ -196,29 +151,10 @@ a {
 
 .hero-profile img {
     display: block;
-=======
-.hero-intro {
-    grid-column: 1;
-}
-
-/* PROFILE IMAGE ON THE RIGHT */
-
-.hero-profile {
-    grid-column: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transform: translateY(85px);
-}
-
-.hero-profile img {
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
     width: 380px;
     height: 380px;
     max-width: 100%;
     object-fit: cover;
-<<<<<<< HEAD
     object-position: center;
     border-radius: 50%;
     padding: 10px;
@@ -229,12 +165,6 @@ a {
         0 0 0 9px rgba(225, 197, 142, 0.55),
         0 20px 42px rgba(0, 0, 0, 0.28);
     cursor: pointer;
-=======
-    border-radius: 250px;
-    border: none;
-    box-shadow: none;
-    background: transparent;
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
 }
 
 .hero-profile p {
@@ -307,6 +237,7 @@ a {
     width: 410px;
     height: 410px;
     opacity: .8;
+    pointer-events: none;
 }
 
 .orbit {
@@ -374,12 +305,6 @@ a {
     margin: 0;
 }
 
-<<<<<<< HEAD
-/* SECTION COLORS */
-=======
-/* ALTERNATING SECTION COLORS: HOME -> JOURNAL (GREEN, YELLOW, WHITE) */
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
-
 #home.hero {
     background: var(--green-dark);
     color: #ffffff;
@@ -389,9 +314,6 @@ a {
     background: #efe4b8;
     color: var(--ink);
 }
-
-<<<<<<< HEAD
-/* SKILLS (Portfolio style, ledger format) */
 
 #skills.section {
     background: var(--cream);
@@ -469,8 +391,6 @@ a {
     padding: 3px 10px;
 }
 
-=======
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
 #tour.section {
     background: #ffffff;
     color: var(--ink);
@@ -522,18 +442,13 @@ a {
 
 .about-copy h3 {
     font-family: 'Playfair Display', serif;
-<<<<<<< HEAD
     font-size: clamp(30px, 3.2vw, 38px);
     line-height: 1.15;
-=======
-    font-size: 29px;
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
     margin: 0 0 18px;
 }
 
 .about-copy p {
     color: var(--muted);
-<<<<<<< HEAD
     font-size: 16.5px;
     line-height: 1.8;
     margin: 0 0 18px;
@@ -542,8 +457,6 @@ a {
 
 .about-copy p:last-child {
     margin-bottom: 0;
-=======
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
 }
 
 .info-panel {
@@ -565,22 +478,14 @@ a {
 }
 
 .info-panel span {
-<<<<<<< HEAD
     font-size: 14px;
-=======
-    font-size: 13px;
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
     color: var(--muted);
 }
 
 .info-panel strong {
     text-align: right;
-<<<<<<< HEAD
     font-size: 15px;
     line-height: 1.4;
-=======
-    font-size: 13px;
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
 }
 
 /* TOUR & PROJECTS */
@@ -690,10 +595,6 @@ a {
     margin-top: 20px;
 }
 
-<<<<<<< HEAD
-=======
-/* Framed certificate box + same-tab viewer */
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
 .certificate-box {
     position: relative;
     overflow: hidden;
@@ -703,13 +604,7 @@ a {
     background: linear-gradient(180deg, #fcfaf0 0%, #f5edd0 100%);
     border: 1.5px solid var(--gold);
     border-radius: 16px;
-<<<<<<< HEAD
-    box-shadow: 0 16px 36px rgba(32, 43, 41, 0.10),
-=======
-    box-shadow:
-        0 16px 36px rgba(32, 43, 41, 0.10),
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
-        inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    box-shadow: 0 16px 36px rgba(32, 43, 41, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -758,25 +653,13 @@ a {
     background: #ffffff;
     border: 1px solid #dfd3a4;
     border-radius: 12px;
-<<<<<<< HEAD
-    box-shadow: 0 10px 24px rgba(32, 43, 41, 0.10),
-=======
-    box-shadow:
-        0 10px 24px rgba(32, 43, 41, 0.10),
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
-        inset 0 0 0 4px #f7f4e8;
+    box-shadow: 0 10px 24px rgba(32, 43, 41, 0.10), inset 0 0 0 4px #f7f4e8;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .certificate-frame:hover {
     transform: translateY(-4px);
-<<<<<<< HEAD
-    box-shadow: 0 18px 34px rgba(35, 70, 56, 0.16),
-=======
-    box-shadow:
-        0 18px 34px rgba(35, 70, 56, 0.16),
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
-        inset 0 0 0 4px #efe6c6;
+    box-shadow: 0 18px 34px rgba(35, 70, 56, 0.16), inset 0 0 0 4px #efe6c6;
 }
 
 .certificate-frame img {
@@ -915,7 +798,6 @@ a {
     color: white;
 }
 
-<<<<<<< HEAD
 /* SOCIAL LINKS */
 
 .social-links {
@@ -948,8 +830,6 @@ a {
     color: #ffffff;
 }
 
-=======
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
 /* FOOTER */
 
 .footer {
@@ -961,18 +841,13 @@ a {
 
 .footer-inner {
     display: flex;
-<<<<<<< HEAD
     flex-wrap: wrap;
     justify-content: space-between;
-=======
-    justify-content: center;
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
     align-items: center;
     text-align: center;
     gap: 20px;
 }
 
-<<<<<<< HEAD
 .footer-socials {
     display: flex;
     flex-wrap: wrap;
@@ -989,17 +864,11 @@ a {
     text-decoration: underline;
 }
 
-=======
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
 .footer a {
     text-decoration: none;
 }
 
-<<<<<<< HEAD
 /* LIGHTBOX */
-=======
-/* FLOATING LIGHTBOX OVERLAY */
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
 
 .lightbox {
     position: fixed;
@@ -1058,13 +927,9 @@ a {
     opacity: 0.7;
 }
 
-<<<<<<< HEAD
-/* =====================================
-   TABLET
-===================================== */
+/* TABLET */
 
 @media (max-width: 800px) {
-
     .hero-content {
         grid-template-columns: minmax(0, 1fr) 250px;
         gap: 25px;
@@ -1078,20 +943,6 @@ a {
 
     .hero-profile::before {
         max-width: 274px;
-=======
-/* TABLET */
-
-@media(max-width:800px) {
-
-    .hero-content {
-        grid-template-columns: 1fr 220px;
-        gap: 20px;
-    }
-
-    .hero-profile img {
-        width: 200px;
-        height: 200px;
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
     }
 
     .hero-decoration {
@@ -1104,7 +955,6 @@ a {
         gap: 25px;
     }
 
-<<<<<<< HEAD
     .skill-item {
         grid-template-columns: 64px 1fr;
         padding: 20px 22px;
@@ -1115,8 +965,6 @@ a {
         grid-column: 2 / -1;
     }
 
-=======
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
     .tour-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1131,18 +979,9 @@ a {
     }
 }
 
-<<<<<<< HEAD
-/* =====================================
-   MOBILE
-===================================== */
-
-@media (max-width: 560px) {
-=======
 /* MOBILE */
 
-@media(max-width:560px) {
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
-
+@media (max-width: 560px) {
     .container {
         width: min(100% - 30px, 1120px);
     }
@@ -1173,7 +1012,6 @@ a {
     }
 
     .hero {
-<<<<<<< HEAD
         min-height: auto;
     }
 
@@ -1235,85 +1073,6 @@ a {
         grid-column: 1;
     }
 
-=======
-        min-height: 540px;
-    }
-
-/* Remove the .hero-content / .hero-intro / .hero-profile blocks from inside @media (max-width: 560px), then use these: */
-
-/* Desktop (outside media queries) */
-.hero-content {
-    position: relative;
-    z-index: 2;
-    padding-top: 70px;
-    padding-bottom: 75px;
-    display: grid;
-    grid-template-columns: 1fr 380px;
-    align-items: center;
-    gap: 50px;
-}
-
-
-.hero-profile {
-    grid-column: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.hero-profile img {
-    width: 380px;
-    height: 380px;
-    max-width: 100%;
-    object-fit: cover;
-    border-radius: 250px;
-}
-
-.hero-profile p {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #c4d1c8;
-    margin-top: 12px;
-    text-align: center;
-}
-
-
-/* Tablet */
-@media (max-width: 800px) {
-    .hero-content {
-        grid-template-columns: 1fr 220px;
-        gap: 20px;
-    }
-
-    .hero-profile img {
-        width: 500px;
-        height: 500px;
-    }
-}
-
-/* Mobile */
-@media (max-width: 560px) {
-    .hero-content {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 30px;
-    }
-
-    .hero-intro,
-    .hero-profile {
-        grid-column: 1;
-        transform: none;
-        margin-top: 0;
-    }
-
-    .hero-profile img {
-        width: 180px;
-        height: 180px;
-    }
-}
-
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
     .tour-grid {
         grid-template-columns: 1fr;
     }
@@ -1332,7 +1091,6 @@ a {
         gap: 2px;
     }
 
-<<<<<<< HEAD
     .info-panel span {
         font-size: 13px;
     }
@@ -1340,10 +1098,6 @@ a {
     .info-panel strong {
         text-align: left;
         font-size: 14px;
-=======
-    .info-panel strong {
-        text-align: left;
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
     }
 
     .certificate-card {
@@ -1353,10 +1107,7 @@ a {
 
     .footer-inner {
         flex-direction: column;
-<<<<<<< HEAD
         justify-content: center;
-=======
->>>>>>> 1157b58198d7b505da9eebaa7d0656d012073d51
         gap: 5px;
     }
 }
